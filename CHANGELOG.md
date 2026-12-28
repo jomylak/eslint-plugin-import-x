@@ -1,5 +1,11 @@
 # eslint-plugin-import-x
 
+## 4.20.6
+
+### Patch Changes
+
+- [#728](https://github.com/un-ts/eslint-plugin-import-x/pull/728) [`cfb2f0b`](https://github.com/un-ts/eslint-plugin-import-x/commit/cfb2f0bf44324f47a12901d058d1ca81de871bf8) Thanks [@AbrarKhan009](https://github.com/AbrarKhan009)! - fix(no-commonjs): ignore `require` declared in the file, such as `const require = createRequire(import.meta.url)`
+
 ## 4.20.5
 
 ### Patch Changes
