@@ -93,6 +93,8 @@ export default createRule<[Options?], MessageId>({
         }
         const canFix =
           identifiers.length > 0 &&
+          // `import defer { a }` is a syntax error
+          node.parent.phase !== 'defer' &&
           // The classic JSX factory (`React.createElement`) relies on this
           // binding; removing it would break JSX without a global `React`.
           !(hasJSX && namespaceVariable.name === 'React') &&

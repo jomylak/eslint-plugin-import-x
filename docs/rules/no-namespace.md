@@ -8,7 +8,7 @@
 
 Enforce a convention of not using namespace (a.k.a. "wildcard" `*`) imports.
 
-The rule is auto-fixable when the namespace object is only used for direct member access, e.g. `namespace.a`.
+The rule is auto-fixable when the namespace object is only used for direct member access, e.g. `namespace.a`. `import defer * as namespace` is not fixed, because `import defer` has no named form.
 
 ## Options
 

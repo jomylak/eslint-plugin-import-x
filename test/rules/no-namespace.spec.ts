@@ -381,6 +381,12 @@ ruleTester.run('no-namespace', rule, {
         parserOptions: { ecmaVersion: 2022, ecmaFeatures: { jsx: true } },
       },
     }),
+    // `import defer` only allows a namespace
+    tInvalid({
+      code: "import defer * as ns from './named-exports'; export const f = () => ns.a",
+      output: null,
+      errors: [NO_NAMESPACE_ERROR],
+    }),
     tInvalid({
       code: "import * as React from 'react'; const el = <React.Fragment />",
       output: null,
