@@ -273,6 +273,17 @@ describe('TypeScript', () => {
         ...parserConfig,
         errors: [{ messageId: 'absolute' }],
       }),
+      // `import x = require()` is not hoisted, `./db` has to load after `config()`
+      tInvalid({
+        code: `
+          import dotenv = require('dotenv');
+          dotenv.config();
+          import db = require('./db');
+        `,
+        output: null,
+        ...parserConfig,
+        errors: [{ messageId: 'order' }],
+      }),
     ],
   })
 })

@@ -177,6 +177,9 @@ export default createRule<[Options?], MessageId>({
             getTrailingComments(sourceCode, insertTarget).length === 0) &&
           sortNodes.every(
             ({ node: sortNode }) =>
+              // `import x = require()` is not hoisted, so moving it would run
+              // the module before the code above it
+              sortNode.type !== 'TSImportEqualsDeclaration' &&
               sourceCode.getCommentsBefore(sortNode).length === 0 &&
               getTrailingComments(sourceCode, sortNode).length === 0,
           )

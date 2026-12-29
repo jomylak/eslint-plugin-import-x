@@ -62,6 +62,7 @@ This rule contains a fixer to reorder in-body import to top, the following crite
 
 1. Never re-order relative to each other, even if `absolute-first` is set.
 2. If an import creates an identifier, and that identifier is referenced at module level _before_ the import itself, that won't be re-ordered.
+3. TypeScript's `import foo = require('foo')` is not hoisted and runs where it is written, so it won't be re-ordered, and neither will the imports that would move together with it.
 
 ## When Not To Use It
 
