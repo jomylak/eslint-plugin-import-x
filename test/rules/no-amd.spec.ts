@@ -26,12 +26,28 @@ ruleTester.run('no-amd', rule, {
     'function x() { define(["a"], function (a) {}) }',
     'function x() { require(["a"], function (a) {}) }',
 
+    // declared in the file, so not the AMD ones
+    'function define(deps, factory) {}\ndefine(["a"], function (a) {})',
+    'const require = createRequire(import.meta.url)\nrequire(["a"], function (a) {})',
+    'import { define } from "./define"\ndefine(["a"], function (a) {})',
+
     // unmatched arg types/number
     'define(0, 1, 2)',
     'define("a")',
   ],
 
   invalid: [
+    // ambient declarations describe the global one
+    {
+      code: 'declare function define(deps: string[], factory: () => void): void\ndefine([], function() {})',
+      output: null,
+      errors: [{ messageId: 'amd', data: { type: 'define' } }],
+    },
+    {
+      code: 'declare const require: any\nrequire(["a"], function(a) {})',
+      output: null,
+      errors: [{ messageId: 'amd', data: { type: 'require' } }],
+    },
     {
       code: 'define([], function() {})',
       output: null,

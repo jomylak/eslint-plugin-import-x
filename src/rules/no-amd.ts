@@ -1,6 +1,6 @@
 /** Rule to prefer imports to AMD */
 
-import { createRule } from '../utils/index.js'
+import { createRule, declaredVariable } from '../utils/index.js'
 
 export type MessageId = 'amd'
 
@@ -30,6 +30,21 @@ export default createRule<[], MessageId>({
         }
 
         if (node.callee.name !== 'require' && node.callee.name !== 'define') {
+          return
+        }
+
+        // a `define` or `require` declared in this file is not the AMD one,
+        // unless it is only an ambient `declare` of the global
+        const variable = declaredVariable(context, node.callee)
+        if (
+          variable?.defs.some(
+            def =>
+              def.node.type !== 'TSDeclareFunction' &&
+              !(
+                def.parent?.type === 'VariableDeclaration' && def.parent.declare
+              ),
+          )
+        ) {
           return
         }
 

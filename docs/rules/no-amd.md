@@ -5,7 +5,8 @@
 <!-- end auto-generated rule header -->
 
 Reports `require([array], ...)` and `define([array], ...)` function calls at the
-module scope. Will not report if !=2 arguments, or first argument is not a literal array.
+module scope. Will not report if !=2 arguments, first argument is not a literal array,
+or `define`/`require` is declared in the file (an import, a function or a variable).
 
 Intended for temporary use when migrating to pure ES6 modules.
 
